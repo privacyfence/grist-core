@@ -1,3 +1,7 @@
+tld:
+  version: ">=2.0,<3"
+  extends: privacyfence/.github/tld/profile-base.yaml@5515f5de81e9ea9161fe3967e70d46bc46697b3e  # v1
+
 project:
   name: grist-core (PrivacyFence fork)
 docs:
@@ -10,9 +14,7 @@ docs:
     section: "## [Unreleased]"
 git:
   main_branch: privacyfence
-  branch_pattern: "<type>/<kebab-case>"
   branch_types: [feature, fix, chore, sync]
-  merge_style: merge-commit
 verify:
   fast:
     - python3 -m pip install -q -r pf/requirements-dev.txt
@@ -37,8 +39,3 @@ ci:
       notes: "workflow_dispatch is always a dry run. Works only once it is on privacyfence. Never push a release tag from a session. Its pull_request dry run runs by itself on PRs that touch it."
 stacks:
   - python
-models:
-  planner: opus
-  orchestrator: sonnet
-  worker: sonnet
-  reviewer: opus
