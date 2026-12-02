@@ -9,6 +9,9 @@ on:
   # Allows running this workflow manually from the Actions tab
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   build_and_test:
     runs-on: ${{ matrix.os }}
@@ -321,6 +324,8 @@ jobs:
     needs: build_and_test
     if: ${{ success() && github.event_name == 'push' }}
     runs-on: ubuntu-22.04
+    permissions:
+      contents: write
     steps:
       - name: Fetch new candidate branch
         uses: actions/checkout@v3
