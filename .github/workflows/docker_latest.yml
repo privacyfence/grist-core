@@ -36,6 +36,9 @@ on:
         required: True
         default: 'latest'
 
+permissions:
+  contents: read
+
 env:
   BRANCH: ${{ inputs.branch || 'latest_candidate' }}
   PLATFORMS: ${{ inputs.platforms || 'linux/amd64,linux/arm64/v8' }}
@@ -347,11 +350,13 @@ jobs:
     name: Update latest branch
     runs-on: ubuntu-22.04
     needs: publish
+    permissions:
+      contents: write
     steps:
       - name: Check out the repo
         uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.latest_branch }}
+          ref: ${{ env.BRANCH }}
 
       - name: Update latest branch
         uses: ad-m/github-push-action@8407731efefc0d8f72af254c74276b7a90be36e1
